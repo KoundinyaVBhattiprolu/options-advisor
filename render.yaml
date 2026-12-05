@@ -1,0 +1,17 @@
+# Render free-tier deploy for the Options Advisor web UI.
+# Stage 1 is read-only and runs in sample mode by default (no credentials).
+# Note: on the free tier the SQLite file is ephemeral — the journal resets
+# on redeploy. That is fine for the demo; use a persistent disk (paid) or
+# an external database if the journal must survive deploys.
+services:
+  - type: web
+    name: options-advisor
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn advisor.web:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ADVISOR_MODE
+        value: sample
+      - key: PYTHON_VERSION
+        value: 3.12.0

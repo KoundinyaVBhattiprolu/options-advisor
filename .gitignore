@@ -1,0 +1,15 @@
+# Secrets and personal settings — never commit.
+.env
+config.local.yaml
+# Local data
+*.db
+*.db-journal
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# Playwright / OS
+test-results/
+.DS_Store

@@ -1,0 +1,10 @@
+# Copy to config.local.yaml and fill in your own values.
+# config.local.yaml is gitignored — never commit it.
+# Account numbers are masked to the last 4 digits everywhere.
+accounts:
+  - nickname: Brokerage
+    account_last4: "1234"
+  - nickname: IRA
+    account_last4: "5678"
+bankroll: 10000
+play_bankroll: 10000
